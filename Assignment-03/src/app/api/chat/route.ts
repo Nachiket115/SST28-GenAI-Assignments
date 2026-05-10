@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { embedTexts, getOpenAI } from "@/lib/openai";
+import { embedQuery, generateGroundedAnswer } from "@/lib/gemini";
 import { ChunkMetadata, getVectorIndex } from "@/lib/vector";
 
 export const runtime = "nodejs";
@@ -22,7 +22,7 @@ export async function POST(request: Request) {
       );
     }
 
-    const [queryEmbedding] = await embedTexts([question]);
+    const queryEmbedding = await embedQuery(question);
     const matches = await getVectorIndex().query<ChunkMetadata>({
       vector: queryEmbedding,
       topK: 5,
@@ -53,24 +53,10 @@ export async function POST(request: Request) {
       )
       .join("\n\n");
 
-    const completion = await getOpenAI().chat.completions.create({
-      model: "gpt-4.1-mini",
-      temperature: 0.1,
-      messages: [
-        {
-          role: "system",
-          content:
-            "You answer questions using only the provided document context. If the answer is not present in the context, say that the document does not contain enough information. Cite source numbers in the answer."
-        },
-        {
-          role: "user",
-          content: `Document context:\n${context}\n\nQuestion: ${question}`
-        }
-      ]
-    });
+    const answer = await generateGroundedAnswer(question, context);
 
     return NextResponse.json({
-      answer: completion.choices[0]?.message.content ?? "No answer was generated.",
+      answer,
       sources
     });
   } catch (error) {

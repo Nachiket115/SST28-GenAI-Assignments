@@ -131,7 +131,7 @@ export default function Home() {
           <ul>
             <li>Extract text from PDF, TXT, or Markdown.</li>
             <li>Chunk with 1,200 characters and 180-character overlap.</li>
-            <li>Embed chunks with OpenAI and store them in Upstash Vector.</li>
+            <li>Embed chunks with Gemini and store them in Upstash Vector.</li>
             <li>Retrieve top chunks and answer with cited context.</li>
           </ul>
         </section>

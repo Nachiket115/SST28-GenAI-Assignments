@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import { chunkText } from "@/lib/chunk";
 import { extractTextFromFile } from "@/lib/extract";
-import { embedTexts } from "@/lib/openai";
+import { embedTexts } from "@/lib/gemini";
 import { ChunkMetadata, getVectorIndex } from "@/lib/vector";
 
 export const runtime = "nodejs";

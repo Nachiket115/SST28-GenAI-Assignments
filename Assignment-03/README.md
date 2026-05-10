@@ -1,14 +1,14 @@
 # Assignment 03 — Google NotebookLM RAG
 
-A simple NotebookLM-style RAG app. Users upload a PDF, TXT, or Markdown document, the app chunks and embeds the text, stores vectors in Upstash Vector, retrieves relevant chunks for each question, and asks an OpenAI chat model to answer using only the retrieved context.
+A simple NotebookLM-style RAG app. Users upload a PDF, TXT, or Markdown document, the app chunks and embeds the text, stores vectors in Upstash Vector, retrieves relevant chunks for each question, and asks a Gemini chat model to answer using only the retrieved context.
 
 ## Features
 
 - PDF, TXT, and Markdown upload
 - Text extraction and chunking
-- OpenAI embeddings with `text-embedding-3-small`
+- Gemini embeddings with `gemini-embedding-001`
 - Upstash Vector database storage and retrieval
-- Grounded answer generation with `gpt-4.1-mini`
+- Grounded answer generation with `gemini-2.0-flash`
 - Retrieved source chunks shown under each answer
 
 ## RAG Pipeline
@@ -16,7 +16,7 @@ A simple NotebookLM-style RAG app. Users upload a PDF, TXT, or Markdown document
 1. **Ingestion:** `/api/documents` accepts a file upload.
 2. **Extraction:** PDFs are parsed with `pdf-parse`; text files are read as UTF-8.
 3. **Chunking:** `src/lib/chunk.ts` creates chunks of about 1,200 characters with a 180-character overlap. It prefers paragraph and sentence boundaries before falling back to a word boundary. The overlap helps preserve context across chunk borders.
-4. **Embedding:** Each chunk is embedded with OpenAI `text-embedding-3-small`.
+4. **Embedding:** Each chunk is embedded with Gemini `gemini-embedding-001` at 1,536 dimensions.
 5. **Storage:** Vectors and metadata are upserted into Upstash Vector. Metadata includes `documentId`, `documentName`, `chunkIndex`, and original chunk text.
 6. **Retrieval:** `/api/chat` embeds the user question, queries the top 5 chunks for the active document, and passes those chunks as context.
 7. **Generation:** The LLM is instructed to answer only from retrieved document context and to say when the document does not contain enough information.
@@ -32,7 +32,7 @@ npm run dev
 Add these values to `.env.local`:
 
 ```bash
-OPENAI_API_KEY=...
+GEMINI_API_KEY=...
 UPSTASH_VECTOR_REST_URL=...
 UPSTASH_VECTOR_REST_TOKEN=...
 ```
@@ -41,7 +41,7 @@ Open `http://localhost:3000`.
 
 ## Upstash Vector Setup
 
-Create an Upstash Vector index with dimension `1536`, because `text-embedding-3-small` returns 1536-dimensional vectors.
+Create an Upstash Vector index with dimension `1536`, because this app asks Gemini for 1536-dimensional embeddings.
 
 ## Deployment
 
