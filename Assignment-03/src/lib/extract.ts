@@ -1,4 +1,4 @@
-import pdf from "pdf-parse";
+import { extractText, getDocumentProxy } from "unpdf";
 
 export async function extractTextFromFile(file: File) {
   const buffer = Buffer.from(await file.arrayBuffer());
@@ -6,7 +6,8 @@ export async function extractTextFromFile(file: File) {
   const name = file.name.toLowerCase();
 
   if (type === "application/pdf" || name.endsWith(".pdf")) {
-    const parsed = await pdf(buffer);
+    const document = await getDocumentProxy(new Uint8Array(buffer));
+    const parsed = await extractText(document, { mergePages: true });
     return parsed.text;
   }
 
