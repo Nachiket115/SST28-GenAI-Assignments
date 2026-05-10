@@ -1,6 +1,6 @@
 const GEMINI_API_BASE = "https://generativelanguage.googleapis.com/v1beta";
 const EMBEDDING_MODEL = "gemini-embedding-001";
-const CHAT_MODEL = "gemini-2.0-flash";
+const CHAT_MODEL = "gemini-2.5-flash-lite";
 const EMBEDDING_DIMENSIONS = 1536;
 
 type GeminiEmbeddingResponse = {

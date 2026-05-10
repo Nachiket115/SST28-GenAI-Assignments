@@ -8,7 +8,7 @@ A simple NotebookLM-style RAG app. Users upload a PDF, TXT, or Markdown document
 - Text extraction and chunking
 - Gemini embeddings with `gemini-embedding-001`
 - Upstash Vector database storage and retrieval
-- Grounded answer generation with `gemini-2.0-flash`
+- Grounded answer generation with `gemini-2.5-flash-lite`
 - Retrieved source chunks shown under each answer
 
 ## RAG Pipeline
